@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 
 export default function Header() {
   return (
@@ -8,6 +8,7 @@ export default function Header() {
         <ul className="flex gap-6">
           <li><Link href="/" className="hover:underline">Home</Link></li>
           <li><Link href="/about" className="hover:underline">About</Link></li>
+          <li><Link href="/dashboard" className="hover:underline">Dashboard</Link></li>
         </ul>
       </nav>
     </header>
