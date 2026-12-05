@@ -1,18 +1,20 @@
-"use client";
+﻿'use client';
 
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 
-export default function Footer() {  
-  const [currentYear, setCurrentYear] = useState<number>(2026);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+export default function Footer() {
+  const currentYear = useSyncExternalStore(
+    emptySubscribe,
+    () => new Date().getFullYear(),
+    () => 2026
+  );
 
   return (
-    <footer className="bg-gray-800 text-white py-4 mt-12">
-      <div className="container mx-auto text-center">
-        <p>Copyright &copy; {currentYear} | Edward Tiyari | All rights reserved</p>
+    <footer className="bg-gray-100 text-gray-600 py-6 mt-12 border-t">
+      <div className="max-w-4xl mx-auto px-4 text-center text-sm">
+        <p>&copy; {currentYear} Edward Tiyari. All rights reserved.</p>
       </div>
     </footer>
   );
